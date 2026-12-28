@@ -3,7 +3,7 @@
   "outputDirectory": "frontend/dist",
   "installCommand": "pip install -r requirements-api.txt",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.py" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
