@@ -1,0 +1,128 @@
+{
+  "recommender": {
+    "num_titles": 8807,
+    "vocab_size": 12000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "method": "TF-IDF + Cosine Similarity"
+  },
+  "rating_classifier": {
+    "task": "Maturity Rating Classification",
+    "method": "TF-IDF + OneHot + Logistic Regression",
+    "train_size": 7030,
+    "test_size": 1758,
+    "classes": [
+      "G",
+      "NR",
+      "PG",
+      "PG-13",
+      "R",
+      "TV-14",
+      "TV-G",
+      "TV-MA",
+      "TV-PG",
+      "TV-Y",
+      "TV-Y7"
+    ],
+    "accuracy": 0.4818,
+    "macro_f1": 0.3963,
+    "weighted_f1": 0.4881,
+    "per_class": {
+      "G": {
+        "precision": 0.25,
+        "recall": 0.25,
+        "f1": 0.25,
+        "support": 8
+      },
+      "NR": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 16
+      },
+      "PG": {
+        "precision": 0.387,
+        "recall": 0.509,
+        "f1": 0.439,
+        "support": 57
+      },
+      "PG-13": {
+        "precision": 0.329,
+        "recall": 0.531,
+        "f1": 0.406,
+        "support": 98
+      },
+      "R": {
+        "precision": 0.407,
+        "recall": 0.625,
+        "f1": 0.493,
+        "support": 160
+      },
+      "TV-14": {
+        "precision": 0.494,
+        "recall": 0.556,
+        "f1": 0.523,
+        "support": 432
+      },
+      "TV-G": {
+        "precision": 0.148,
+        "recall": 0.205,
+        "f1": 0.171,
+        "support": 44
+      },
+      "TV-MA": {
+        "precision": 0.719,
+        "recall": 0.442,
+        "f1": 0.548,
+        "support": 642
+      },
+      "TV-PG": {
+        "precision": 0.267,
+        "recall": 0.277,
+        "f1": 0.272,
+        "support": 173
+      },
+      "TV-Y": {
+        "precision": 0.651,
+        "recall": 0.672,
+        "f1": 0.661,
+        "support": 61
+      },
+      "TV-Y7": {
+        "precision": 0.568,
+        "recall": 0.627,
+        "f1": 0.596,
+        "support": 67
+      }
+    }
+  },
+  "type_classifier": {
+    "task": "Content Type Classification (Movie vs TV Show)",
+    "method": "TF-IDF + OneHot + Scaled Metadata + Logistic Regression",
+    "train_size": 7045,
+    "test_size": 1762,
+    "classes": [
+      "Movie",
+      "TV Show"
+    ],
+    "accuracy": 0.9972,
+    "macro_f1": 0.9967,
+    "weighted_f1": 0.9972,
+    "per_class": {
+      "Movie": {
+        "precision": 0.999,
+        "recall": 0.997,
+        "f1": 0.998,
+        "support": 1227
+      },
+      "TV Show": {
+        "precision": 0.993,
+        "recall": 0.998,
+        "f1": 0.995,
+        "support": 535
+      }
+    }
+  }
+}
