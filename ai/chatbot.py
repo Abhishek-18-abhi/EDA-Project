@@ -7,7 +7,22 @@ from ai.response_formatter import summarize_result, number
 from ai import llm_provider
 from utils.data_loader import make_tables, apply_filters
 from utils.statistics import iqr_outliers, z_outliers, summarize
-from modules.dashboard import insights
+
+
+def insights(d, tables):
+    n = len(d)
+    m = int((d.type == "Movie").sum())
+    topg = tables["genres"].genre.value_counts()
+    topc = tables["countries"].country.value_counts()
+    rated = d.rating.value_counts()
+    lines = [f"Selection: {n:,} catalogue titles.", f"Movies: {m:,} ({100*m/max(n,1):.1f}%)."]
+    if not topg.empty:
+        lines.append(f"Most common genre association: {topg.index[0]} ({topg.iloc[0]:,} titles).")
+    if not topc.empty:
+        lines.append(f"Most common country association: {topc.index[0]} ({topc.iloc[0]:,} titles).")
+    if not rated.empty:
+        lines.append(f"Most common maturity rating: {rated.index[0]} ({rated.iloc[0]:,} titles).")
+    return lines
 
 def quote(s):return "'"+str(s).replace("'","''")+"'"
 
