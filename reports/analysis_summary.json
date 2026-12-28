@@ -1,0 +1,84 @@
+{
+  "rows": 8807,
+  "movies": 6131,
+  "tv": 2676,
+  "countries": 122,
+  "genres": 42,
+  "runtime_mean": 99.56,
+  "runtime_median": 98.0,
+  "runtime_std": 28.29,
+  "iqr_outliers": 450,
+  "iqr_low": 46.5,
+  "iqr_high": 154.5,
+  "z_outliers": 56,
+  "top_genres": {
+    "International Movies": 2752,
+    "Dramas": 2427,
+    "Comedies": 1674,
+    "International TV Shows": 1351,
+    "Documentaries": 869
+  },
+  "top_countries": {
+    "United States": 3690,
+    "India": 1046,
+    "United Kingdom": 806,
+    "Canada": 445,
+    "France": 393
+  },
+  "regions": {
+    "North America": 4047,
+    "Asia": 2440,
+    "Europe": 1795,
+    "Africa": 311,
+    "South America": 279,
+    "Oceania": 187
+  },
+  "ratings": {
+    "TV-MA": 3207,
+    "TV-14": 2160,
+    "TV-PG": 863,
+    "R": 799,
+    "PG-13": 490
+  },
+  "year_counts": {
+    "2008": 2,
+    "2009": 2,
+    "2010": 1,
+    "2011": 13,
+    "2012": 3,
+    "2013": 11,
+    "2014": 24,
+    "2015": 82,
+    "2016": 429,
+    "2017": 1188,
+    "2018": 1649,
+    "2019": 2016,
+    "2020": 1879,
+    "2021": 1498
+  },
+  "missing": {
+    "show_id": 0,
+    "type": 0,
+    "title": 0,
+    "director": 2634,
+    "cast": 825,
+    "country": 831,
+    "date_added": 10,
+    "release_year": 0,
+    "rating": 4,
+    "duration": 3,
+    "listed_in": 0,
+    "description": 0
+  },
+  "audit": {
+    "raw_rows": 8807,
+    "exact_duplicates": 0,
+    "duplicate_ids": 0,
+    "misplaced_durations_repaired": 3,
+    "clean_rows": 8807,
+    "unparsed_dates": 10,
+    "negative_addition_gaps": 14,
+    "movie_runtime_missing": 0,
+    "tv_seasons_missing": 0
+  }
+}

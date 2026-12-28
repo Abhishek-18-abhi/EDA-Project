@@ -1,0 +1,15 @@
+<style>
+.block-container {max-width: 1800px; padding: 1.6rem 2.2rem 2rem;}
+[data-testid="stSidebar"] {border-right: 1px solid #303640;}
+[data-testid="stSidebar"] .block-container {padding-top: 1.2rem;}
+[data-testid="stMetric"] {background:#1c2028;border:1px solid #303640;border-radius:12px;padding:.85rem 1rem;}
+[data-testid="stMetricValue"] {font-weight:700; letter-spacing:-.04em;}
+[data-testid="stVerticalBlockBorderWrapper"] {border-radius: 14px;}
+[data-testid="stChatMessage"] {background:#202530; border-radius:10px;padding:.65rem;}
+h1,h2,h3 {letter-spacing:-.035em;}
+.brand {font-size:.8rem; text-transform:uppercase; font-weight:700; letter-spacing: .16em; color:#ff777c; margin-bottom:.25rem;}
+.hero {border-bottom:1px solid #303640; padding-bottom:.8rem; margin-bottom:.6rem;}
+.hero h1 {font-size:2.25rem;margin:0;padding:0;line-height:1.2;}
+.hero p {color:#adb6c4;margin:.6rem 0 0;}
+.chart-note {color:#b4bfcb;font-size:.88rem; margin-bottom:.6rem;}
+</style>
