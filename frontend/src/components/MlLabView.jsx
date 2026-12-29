@@ -5,11 +5,14 @@ import { api } from '../api'
 
 const TOOLTIP_STYLE = {
   backgroundColor: '#161a22',
-  border: '1px solid #2d333f',
+  border: '1px solid #364050',
   borderRadius: '10px',
   color: '#eef2f7',
   fontSize: '12px',
+  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.45)',
 }
+const TOOLTIP_ITEM_STYLE = { color: '#eef2f7' }
+const TOOLTIP_LABEL_STYLE = { color: '#f8fafc', fontWeight: 600 }
 
 function MetricCard({ label, value, sub }) {
   return (
@@ -234,7 +237,7 @@ export default function MlLabView() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
                   <XAxis type="number" domain={[0, 100]} stroke="#9ca8ba" fontSize={10} />
                   <YAxis type="category" dataKey="rating" width={55} stroke="#9ca8ba" fontSize={10} />
-                  <Tooltip contentStyle={TOOLTIP_STYLE} />
+                  <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
                   <Bar dataKey="probability" fill="#ef6067" radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -279,7 +282,7 @@ export default function MlLabView() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
                   <XAxis type="number" domain={[0, 100]} stroke="#9ca8ba" fontSize={10} />
                   <YAxis type="category" dataKey="type" width={60} stroke="#9ca8ba" fontSize={10} />
-                  <Tooltip contentStyle={TOOLTIP_STYLE} />
+                  <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
                   <Bar dataKey="probability" fill="#80b9df" radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>

@@ -26,11 +26,14 @@ import MlLabView from './MlLabView'
 const PALETTE = ['#ef6067', '#80b9df', '#e6bd67', '#9bd0ae', '#a899d7', '#f39c73']
 const TOOLTIP_STYLE = {
   backgroundColor: '#161a22',
-  border: '1px solid #2d333f',
+  border: '1px solid #364050',
   borderRadius: '10px',
   color: '#eef2f7',
   fontSize: '12px',
+  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.45)',
 }
+const TOOLTIP_ITEM_STYLE = { color: '#eef2f7' }
+const TOOLTIP_LABEL_STYLE = { color: '#f8fafc', fontWeight: 600 }
 
 function Card({ title, note, children, className = '' }) {
   return (
@@ -107,7 +110,7 @@ function HorizontalBar({ data, dataKey = 'titles', nameKey, color = PALETTE[0], 
         <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
         <XAxis type="number" stroke="#9ca8ba" fontSize={11} />
         <YAxis type="category" dataKey={nameKey} stroke="#9ca8ba" fontSize={11} width={125} tick={{ fill: '#cbd5e1' }} />
-        <Tooltip contentStyle={TOOLTIP_STYLE} />
+        <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
         <Bar dataKey={dataKey} fill={color} radius={[0, 4, 4, 0]} />
       </BarChart>
     </ResponsiveContainer>
@@ -177,7 +180,7 @@ function OverviewView({ filters, onCountChange }) {
               <Pie data={data.content_mix} dataKey="titles" nameKey="type" innerRadius={58} outerRadius={92} paddingAngle={2}>
                 {data.content_mix.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} />)}
               </Pie>
-              <Tooltip contentStyle={TOOLTIP_STYLE} />
+              <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
               <Legend />
             </PieChart>
           </ResponsiveContainer>
@@ -188,7 +191,7 @@ function OverviewView({ filters, onCountChange }) {
               <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
               <XAxis dataKey="added_year" stroke="#9ca8ba" fontSize={11} />
               <YAxis stroke="#9ca8ba" fontSize={11} />
-              <Tooltip contentStyle={TOOLTIP_STYLE} />
+              <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
               <Area type="monotone" dataKey="titles" stroke={PALETTE[0]} fill={PALETTE[0]} fillOpacity={0.25} />
             </AreaChart>
           </ResponsiveContainer>
@@ -315,7 +318,7 @@ function QualityView({ filters }) {
             <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
             <XAxis dataKey="column" stroke="#9ca8ba" fontSize={10} angle={-20} textAnchor="end" height={50} />
             <YAxis stroke="#9ca8ba" fontSize={11} />
-            <Tooltip contentStyle={TOOLTIP_STYLE} />
+            <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
             <Bar dataKey="percent" fill={PALETTE[0]} radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
@@ -410,7 +413,7 @@ function UnivariateView({ filters, meta }) {
                   <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
                   <XAxis dataKey="bin" stroke="#9ca8ba" fontSize={9} interval={2} />
                   <YAxis stroke="#9ca8ba" fontSize={11} />
-                  <Tooltip contentStyle={TOOLTIP_STYLE} />
+                  <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
                   <Bar dataKey="count" fill={PALETTE[0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -421,7 +424,7 @@ function UnivariateView({ filters, meta }) {
                   <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
                   <XAxis dataKey="x" stroke="#9ca8ba" fontSize={11} />
                   <YAxis stroke="#9ca8ba" fontSize={11} />
-                  <Tooltip contentStyle={TOOLTIP_STYLE} />
+                  <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
                   <Area type="monotone" dataKey="density" stroke={PALETTE[1]} fill={PALETTE[1]} fillOpacity={0.25} />
                 </AreaChart>
               </ResponsiveContainer>
@@ -487,7 +490,7 @@ function BivariateView({ filters, meta }) {
                   <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
                   <XAxis type="number" dataKey="x" name={xCol} stroke="#9ca8ba" fontSize={11} domain={['auto', 'auto']} />
                   <YAxis type="number" dataKey="y" name={yCol} stroke="#9ca8ba" fontSize={11} domain={['auto', 'auto']} />
-                  <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ strokeDasharray: '3 3' }} />
+                  <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} cursor={{ strokeDasharray: '3 3' }} />
                   <Legend />
                   <Scatter name="Movie" data={data.scatter.filter((p) => p.type === 'Movie')} fill={PALETTE[0]} />
                   <Scatter name="TV Show" data={data.scatter.filter((p) => p.type === 'TV Show')} fill={PALETTE[1]} />
@@ -501,7 +504,7 @@ function BivariateView({ filters, meta }) {
                 <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
                 <XAxis dataKey="rating" stroke="#9ca8ba" fontSize={10} />
                 <YAxis stroke="#9ca8ba" fontSize={11} />
-                <Tooltip contentStyle={TOOLTIP_STYLE} />
+                <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
                 <Legend />
                 <Bar dataKey="Movie" fill={PALETTE[0]} />
                 <Bar dataKey="TV Show" fill={PALETTE[1]} />
@@ -588,7 +591,7 @@ function MultivariateView({ filters }) {
                 <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
                 <XAxis dataKey="genre" stroke="#9ca8ba" fontSize={10} angle={-20} textAnchor="end" height={60} />
                 <YAxis stroke="#9ca8ba" fontSize={11} />
-                <Tooltip contentStyle={TOOLTIP_STYLE} />
+                <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
                 <Legend />
                 <Bar dataKey="Movie" stackId="a" fill={PALETTE[0]} />
                 <Bar dataKey="TV Show" stackId="a" fill={PALETTE[1]} />
@@ -626,7 +629,7 @@ function GenreView({ filters }) {
             <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
             <XAxis dataKey="release_year" stroke="#9ca8ba" fontSize={11} />
             <YAxis stroke="#9ca8ba" fontSize={11} />
-            <Tooltip contentStyle={TOOLTIP_STYLE} />
+            <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
             <Legend />
             {data.trend_keys.map((k, i) => (
               <Line key={k} type="monotone" dataKey={k} stroke={PALETTE[i % PALETTE.length]} dot={false} strokeWidth={2} />
@@ -663,7 +666,7 @@ function RatingView({ filters }) {
               <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
               <XAxis dataKey="rating" stroke="#9ca8ba" fontSize={10} />
               <YAxis stroke="#9ca8ba" fontSize={11} />
-              <Tooltip contentStyle={TOOLTIP_STYLE} />
+              <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
               <Legend />
               <Bar dataKey="Movie" stackId="a" fill={PALETTE[0]} />
               <Bar dataKey="TV Show" stackId="a" fill={PALETTE[1]} />
@@ -724,7 +727,7 @@ function CountriesView({ filters }) {
             <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
             <XAxis dataKey="country" stroke="#9ca8ba" fontSize={10} angle={-20} textAnchor="end" height={55} />
             <YAxis stroke="#9ca8ba" fontSize={11} />
-            <Tooltip contentStyle={TOOLTIP_STYLE} />
+            <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
             <Legend />
             <Bar dataKey="Movie" stackId="a" fill={PALETTE[0]} />
             <Bar dataKey="TV Show" stackId="a" fill={PALETTE[1]} />
@@ -755,7 +758,7 @@ function TrendsView({ filters }) {
             <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
             <XAxis dataKey="year" stroke="#9ca8ba" fontSize={11} />
             <YAxis stroke="#9ca8ba" fontSize={11} />
-            <Tooltip contentStyle={TOOLTIP_STYLE} />
+            <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
             <Legend />
             <Line type="monotone" dataKey="Movie" stroke={PALETTE[0]} dot={false} strokeWidth={2} />
             <Line type="monotone" dataKey="TV Show" stroke={PALETTE[1]} dot={false} strokeWidth={2} />
@@ -768,7 +771,7 @@ function TrendsView({ filters }) {
             <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
             <XAxis dataKey="year" stroke="#9ca8ba" fontSize={11} />
             <YAxis stroke="#9ca8ba" fontSize={11} />
-            <Tooltip contentStyle={TOOLTIP_STYLE} />
+            <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
             <Legend />
             <Bar dataKey="Movie" stackId="a" fill={PALETTE[0]} />
             <Bar dataKey="TV Show" stackId="a" fill={PALETTE[1]} />
@@ -781,7 +784,7 @@ function TrendsView({ filters }) {
             <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
             <XAxis dataKey="month" stroke="#9ca8ba" fontSize={10} interval="preserveStartEnd" />
             <YAxis stroke="#9ca8ba" fontSize={11} />
-            <Tooltip contentStyle={TOOLTIP_STYLE} />
+            <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
             <Legend />
             <Area type="monotone" dataKey="titles" name="Titles" stroke={PALETTE[0]} fill={PALETTE[0]} fillOpacity={0.2} />
             <Line type="monotone" dataKey="ma3" name="3M moving avg" stroke={PALETTE[2]} dot={false} strokeWidth={2} />
@@ -826,7 +829,7 @@ function OutliersView({ filters }) {
                 <CartesianGrid strokeDasharray="3 3" stroke="#2d333f" />
                 <XAxis type="number" dataKey="row" name="Row" stroke="#9ca8ba" fontSize={11} />
                 <YAxis type="number" dataKey="value" name={column} stroke="#9ca8ba" fontSize={11} />
-                <Tooltip contentStyle={TOOLTIP_STYLE} />
+                <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
                 <Legend />
                 <Scatter name="Typical" data={data.points.filter((p) => p.flag === 'Typical')} fill={PALETTE[1]} />
                 <Scatter name="Potential outlier" data={data.points.filter((p) => p.flag !== 'Typical')} fill={PALETTE[0]} />

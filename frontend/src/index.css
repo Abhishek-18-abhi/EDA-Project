@@ -39,3 +39,18 @@
 .chat-md strong {
   color: #f8fafc;
 }
+
+/* Ensure Recharts tooltip text is always readable on dark theme */
+.recharts-default-tooltip {
+  background-color: #161a22 !important;
+  border-color: #364050 !important;
+  color: #eef2f7 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.recharts-tooltip-label {
+  color: #f8fafc !important;
+  font-weight: 600;
+}
+.recharts-tooltip-item {
+  color: #e2e8f0 !important;
+}
